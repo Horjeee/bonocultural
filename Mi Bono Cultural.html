@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Bono Cultural</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--sf:#fff;--ink:#14173a;--mut:#656a8f;--ac:#d6246e;--ok:#0e9f8e;--ln:#d9deee;--tk:#14173a;--tkt:#f4f5ff;--er:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1024;--sf:#181b3a;--ink:#e9ebfa;--mut:#9aa0cc;--ac:#ff5c9a;--ok:#37d0bd;--ln:#2a2e5c;--tk:#f4f5ff;--tkt:#14173a;--er:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e1024;--sf:#181b3a;--ink:#e9ebfa;--mut:#9aa0cc;--ac:#ff5c9a;--ok:#37d0bd;--ln:#2a2e5c;--tk:#f4f5ff;--tkt:#14173a;--er:#ff8a80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 16px;font-weight:700}
+h2{font-size:1.15rem;margin:28px 0 10px;font-weight:700}
+.ticket{position:relative;background:var(--tk);color:var(--tkt);border-radius:18px;padding:22px 22px 20px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .lbl{font-size:.85rem;opacity:.7}
+.big{font-size:3.4rem;font-weight:800;line-height:1.05;margin:2px 0 14px}
+.bar{height:10px;border-radius:6px;background:rgba(127,127,160,.3);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:width .4s}
+.perf{border-top:2px dashed rgba(127,127,160,.5);margin:18px -4px 12px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;flex-wrap:wrap}
+label.s{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:10px;flex-wrap:wrap}
+input,select,button{font:inherit;color:inherit}
+input,select{background:var(--sf);border:1.5px solid var(--ln);border-radius:10px;padding:9px 11px;min-width:0}
+.ticket input{width:100px;background:transparent;border-color:rgba(127,127,160,.5);color:inherit;padding:5px 8px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form .w{grid-column:1/-1}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:700;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1.5px solid var(--ln);font-weight:500}
+button.g.on{border-color:var(--ac);font-weight:700}
+button.x{background:none;color:var(--mut);padding:4px 8px;font-size:1.1rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes button{text-align:left;padding:10px 12px}.modes small{display:block;font-weight:400;color:var(--mut)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+li .t{flex:1;min-width:0}li .t small{display:block;color:var(--mut)}
+li .p{font-weight:700;white-space:nowrap}
+li.pick{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cat{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.cat .bar{height:8px;background:var(--ln);margin:6px 0 4px}.cat .bar>i{background:var(--ok)}
+.cat small{color:var(--mut)}
+.plan{background:var(--sf);border:1.5px dashed var(--ok);border-radius:12px;padding:12px 14px;margin-top:10px}
+.empty{color:var(--mut);padding:10px 2px}
+.err{color:var(--er);font-size:.9rem;min-height:1.2em;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.chips button{padding:6px 11px;font-size:.88rem}
+.idea{display:block}.idea .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.idea small{color:var(--mut)}.idea .go{padding:6px 10px;font-size:.85rem;white-space:nowrap}
+.note{color:var(--mut);font-size:.85rem;margin-top:16px}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<h1>Mi Bono Cultural</h1>
+
+<section class="ticket" aria-label="Saldo">
+  <div class="lbl">Te queda para gastar</div>
+  <div class="big" id="left">0,00 €</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="perf"></div>
+  <div class="row"><span>Gastado <b id="spent"></b></span><span>Saldo inicial <b id="init"></b></span></div>
+  <label class="s">Saldo inicial <input id="ini" type="number" min="0" step="1" inputmode="decimal"> €</label>
+  <label class="s">Fecha límite <input id="dl" type="date"> <b id="days"></b></label>
+</section>
+
+<h2>Modalidad de gasto</h2>
+<div class="modes" id="modes"></div>
+<div class="err" id="modeErr"></div>
+
+<h2>Tus categorías</h2>
+<div id="cats"></div>
+
+<h2>Apuntar una compra</h2>
+<div class="form">
+  <input id="pn" class="w" placeholder="Entradas para el Teatro Romea" aria-label="Concepto">
+  <select id="pc" aria-label="Categoría"></select>
+  <input id="pa" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Importe en €" aria-label="Importe">
+  <button class="w" id="addP">Añadir compra</button>
+</div>
+<div class="err" id="pErr"></div>
+<ul id="purch"></ul>
+
+<h2>Ideas cerca de ti</h2>
+<div class="chips" id="chips"></div>
+<div id="ideas"></div>
+<p class="note">Antes de comprar, comprueba que el sitio esté adherido en el <a href="https://beneficiarios.2026.bonoculturajoven.gob.es/entidades-adheridas" target="_blank" rel="noopener">mapa oficial de entidades</a>.</p>
+
+<h2>Lista de deseos</h2>
+<div class="form">
+  <input id="wn" class="w" placeholder="Novela para el invierno" aria-label="Deseo">
+  <select id="wc" aria-label="Categoría del deseo"></select>
+  <input id="wa" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Precio en €" aria-label="Precio">
+  <button class="w" id="addW">Añadir a la lista</button>
+</div>
+<ul id="wish"></ul>
+<div id="sum" class="empty"></div>
+<button class="g" id="plan" style="margin-top:8px">Gastar casi todo: propón un reparto</button>
+<div id="planOut"></div>
+
+<p class="note">Todo se guarda solo en este navegador. Topes y categorías de la convocatoria 2026; las suscripciones digitales cuentan hasta un máximo de cuatro meses.</p>
+</main>
+<script>
+const MODES={
+ trad:{n:"Reparto clásico",d:"Tres categorías con tope",cats:[
+  {id:"vivo",n:"Artes en vivo, audiovisuales y patrimonio",cap:200,h:"Entradas de conciertos, cine, teatro, museos, bibliotecas, exposiciones y festivales."},
+  {id:"fisico",n:"Productos en soporte físico",cap:100,h:"Libros, revistas, prensa, videojuegos, partituras, vinilos, CD, DVD y Blu-ray."},
+  {id:"digital",n:"Consumo digital o en línea",cap:100,h:"Suscripciones a música, lectura, audiovisual, podcasts, prensa y videojuegos en línea; audiolibros y ebooks."}]},
+ form:{n:"Formación y creación",d:"400 € en una sola categoría",cats:[
+  {id:"form",n:"Cursos, talleres, instrumentos y material artístico",cap:400,h:"Cursos y talleres culturales presenciales o en línea, instrumentos musicales y material de creación artística."}]}};
+const IDEAS=[
+ {c:"vivo",n:"Conciertos, teatro y humor",p:"Auditorio El Batel, Cartagena",d:"Incluye el 45 Cartagena Jazz Festival en la programación de otoño."},
+ {c:"vivo",n:"Funciones y cine",p:"Nuevo Teatro Circo, Cartagena",d:"Teatro y proyecciones en pleno centro."},
+ {c:"vivo",n:"Teatro en El Algar",p:"Teatro Circo Apolo, Cartagena",d:"Programación municipal con precios asequibles."},
+ {c:"vivo",n:"Visita al Teatro Romano",p:"Museo del Teatro Romano, Cartagena",d:"Entrada de museo, que cuenta como patrimonio."},
+ {c:"vivo",n:"Arqueología subacuática",p:"ARQVA, Cartagena",d:"Museo nacional frente al puerto."},
+ {c:"vivo",n:"Teatro y música en Murcia",p:"Teatro Romea y Teatro Circo de Murcia",d:"Dos clásicos de la ciudad para ver funciones."},
+ {c:"vivo",n:"Conciertos sinfónicos",p:"Auditorio Víctor Villegas, Murcia",d:"Música en directo en el auditorio regional."},
+ {c:"fisico",n:"33ª Feria del Libro",p:"Cartagena",d:"Está en la agenda de otoño; mira las fechas en la agenda municipal."},
+ {c:"fisico",n:"Novelas y cómics",p:"Librerías de Cartagena y Murcia",d:"Los libros de texto del curso no cuentan."},
+ {c:"fisico",n:"Vinilos, CD y partituras",p:"Tiendas de música adheridas",d:"Buena opción para completar el tope de 100 €."},
+ {c:"digital",n:"Audiolibros y ebooks",p:"Plataformas adheridas",d:"Para escuchar o leer en el móvil."},
+ {c:"digital",n:"Suscripción a música o podcasts",p:"Plataformas adheridas",d:"Cuenta hasta un máximo de cuatro meses."},
+ {c:"digital",n:"Prensa digital",p:"Medios adheridos",d:"Suscripción a periódicos y revistas."},
+ {c:"form",n:"Taller cultural",p:"Presencial u online",d:"Fotografía, escritura, teatro, dibujo o cerámica."},
+ {c:"form",n:"Instrumento musical",p:"Tiendas de música adheridas",d:"Solo en esta modalidad."},
+ {c:"form",n:"Material artístico",p:"Tiendas de bellas artes adheridas",d:"Pintura, dibujo y materiales de creación."}];
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={mode:"trad",init:400,deadline:"",purch:[],wish:[]};
+try{const r=localStorage.getItem("bono-v3");if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem("bono-v3",JSON.stringify(S))}catch(e){}};
+let PICK=new Set(),FILTER="all";
+const cats=()=>MODES[S.mode].cats;
+const spentIn=id=>S.purch.filter(p=>p.c===id).reduce((t,p)=>t+p.a,0);
+const spent=()=>S.purch.reduce((t,p)=>t+p.a,0);
+const rem=c=>Math.max(0,c.cap-spentIn(c.id));
+const catRem=id=>{const c=cats().find(x=>x.id===id);return c?rem(c):0};
+const eff=()=>Math.min(Math.max(0,S.init-spent()),cats().reduce((t,c)=>t+rem(c),0));
+const catName=id=>{const c=cats().find(x=>x.id===id);return c?c.n:"Otra"};
+
+function render(){
+  const sp=spent(),lf=eff();
+  $("left").textContent=eur(lf);$("spent").textContent=eur(sp);$("init").textContent=eur(S.init);
+  $("fill").style.width=(S.init?Math.min(100,sp/S.init*100):0)+"%";
+  $("ini").value=S.init;$("dl").value=S.deadline||"";
+  if(S.deadline){const d=Math.ceil((new Date(S.deadline+"T23:59:59")-new Date())/864e5);$("days").textContent=d>=0?`(${d} días)`:"(caducado)"}else $("days").textContent="";
+  $("modes").innerHTML=Object.keys(MODES).map(k=>`<button class="g ${S.mode===k?"on":""}" data-mode="${k}">${MODES[k].n}<small>${MODES[k].d}</small></button>`).join("");
+  $("cats").innerHTML=cats().map(c=>{const s=spentIn(c.id);return `<div class="cat"><div class="row"><b>${c.n}</b><span>${eur(s)} de ${eur(c.cap)}</span></div><div class="bar"><i style="width:${Math.min(100,s/c.cap*100)}%"></i></div><small>${c.h}</small></div>`}).join("");
+  const opts=cats().map(c=>`<option value="${c.id}">${c.n}</option>`).join("");
+  const pv=$("pc").value,wv=$("wc").value;$("pc").innerHTML=opts;$("wc").innerHTML=opts;
+  if(cats().some(c=>c.id===pv))$("pc").value=pv;if(cats().some(c=>c.id===wv))$("wc").value=wv;
+  $("purch").innerHTML=S.purch.length?S.purch.map((p,i)=>`<li><div class="t">${esc(p.n)}<small>${catName(p.c)}</small></div><span class="p">${eur(p.a)}</span><button class="x" data-dp="${i}" aria-label="Borrar compra">✕</button></li>`).join(""):'<li class="empty">Aún no has apuntado compras.</li>';
+  $("chips").innerHTML=[["all","Todas"]].concat(cats().map(c=>[c.id,c.n])).map(([k,n])=>`<button class="g ${FILTER===k?"on":""}" data-f="${k}">${n}</button>`).join("");
+  const ids=cats().map(c=>c.id);
+  $("ideas").innerHTML=IDEAS.map((x,i)=>({x,i})).filter(o=>ids.includes(o.x.c)&&(FILTER==="all"||o.x.c===FILTER)).map(({x,i})=>`<li class="idea"><div class="t"><div class="top"><b>${x.n}</b><button class="g go" data-idea="${i}">A deseos</button></div><small>${x.p}</small><small>${x.d}</small></div></li>`).join("");
+  const tot=S.wish.reduce((t,w)=>t+w.a,0);
+  $("wish").innerHTML=S.wish.length?S.wish.map((w,i)=>{const no=w.a>catRem(w.c);return `<li class="${PICK.has(i)?"pick":""}"><div class="t">${esc(w.n)}<small>${catName(w.c)}${no?" · supera lo que queda en la categoría":""}</small></div><span class="p">${eur(w.a)}</span><button class="g" data-buy="${i}">Comprar</button><button class="x" data-dw="${i}" aria-label="Borrar deseo">✕</button></li>`}).join(""):'<li class="empty">Tu lista está vacía. Elige algo de las ideas o añade lo tuyo.</li>';
+  $("sum").textContent=S.wish.length?(tot<=lf?`La lista suma ${eur(tot)}: te llega y te sobran ${eur(lf-tot)}.`:`La lista suma ${eur(tot)} y te quedan ${eur(lf)}.`):"";
+  save();
+}
+const reset=()=>{PICK=new Set();$("planOut").innerHTML=""};
+$("addP").onclick=()=>{const a=parseFloat($("pa").value),c=$("pc").value;
+  if(!$("pn").value.trim()||!(a>0)){$("pErr").textContent="Escribe qué has comprado y el importe.";return}
+  if(a>catRem(c)+1e-9){$("pErr").textContent=`Ese importe supera lo que te queda en esta categoría (${eur(catRem(c))}).`;return}
+  if(a>eff()+1e-9){$("pErr").textContent=`Ese importe supera tu saldo (${eur(eff())}).`;return}
+  $("pErr").textContent="";S.purch.unshift({n:$("pn").value.trim(),c,a});$("pn").value=$("pa").value="";reset();render()};
+$("addW").onclick=()=>{const a=parseFloat($("wa").value);if(!$("wn").value.trim()||!(a>0))return;S.wish.push({n:$("wn").value.trim(),c:$("wc").value,a});$("wn").value=$("wa").value="";reset();render()};
+$("ini").onchange=e=>{S.init=Math.max(0,parseFloat(e.target.value)||0);render()};
+$("dl").onchange=e=>{S.deadline=e.target.value;render()};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.mode){if(S.purch.length&&d.mode!==S.mode){$("modeErr").textContent="Borra tus compras para cambiar de modalidad.";return}$("modeErr").textContent="";S.mode=d.mode;FILTER="all";S.wish=[];reset();render()}
+  if(d.f){FILTER=d.f;render()}
+  if(d.dp!==undefined){S.purch.splice(+d.dp,1);reset();render()}
+  if(d.dw!==undefined){S.wish.splice(+d.dw,1);reset();render()}
+  if(d.buy!==undefined){const w=S.wish[+d.buy];if(w.a>catRem(w.c)||w.a>eff()){$("planOut").innerHTML='<div class="plan">No te llega para comprar eso en su categoría.</div>';return}S.wish.splice(+d.buy,1);S.purch.unshift(w);reset();render()}
+  if(d.idea!==undefined){const x=IDEAS[+d.idea];$("wn").value=x.n;$("wc").value=x.c;$("wa").focus();$("wn").scrollIntoView({block:"center",behavior:"smooth"})}});
+$("plan").onclick=()=>{
+  const lf=eff(),idx=S.wish.map((w,i)=>i).filter(i=>S.wish[i].a<=catRem(S.wish[i].c));
+  let best=[],bs=0;
+  if(idx.length<=18){for(let m=1;m<1<<idx.length;m++){let s=0,ok=true;const by={};
+    for(let j=0;j<idx.length;j++)if(m>>j&1){const w=S.wish[idx[j]];s+=w.a;by[w.c]=(by[w.c]||0)+w.a}
+    if(s>lf+1e-9)continue;for(const k in by)if(by[k]>catRem(k)+1e-9)ok=false;if(!ok)continue;
+    const c=idx.filter((_,j)=>m>>j&1);if(s>bs+1e-9||(Math.abs(s-bs)<1e-9&&c.length<best.length)){bs=s;best=c}}}
+  PICK=new Set(best);render();
+  $("planOut").innerHTML=best.length?`<div class="plan"><b>Propuesta:</b> ${best.map(i=>esc(S.wish[i].n)).join(", ")}.<br>Gastarías ${eur(bs)} y te quedarían ${eur(lf-bs)}.</div>`:'<div class="plan">Ningún deseo de la lista cabe ahora en tu saldo y en los topes.</div>';
+};
+render();
+</script>
+</body>
+</html>
